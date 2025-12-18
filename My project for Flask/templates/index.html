@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Лента постов{% endblock %}
+
+{% block content %}
+<div class="container" style="text-align:center;">
+
+    <div style="margin-bottom: 20px;">
+        <a href="{{ url_for('add_post') }}">
+            <button>Создать новый пост</button>
+        </a>
+    </div>
+
+    {% for post in posts %}
+    <div class="card" style="margin:auto; max-width:600px;">
+        <h2>{{ post[1] }}</h2> 
+        <p>{{ post[2] }}</p> 
+
+        {% if post[3] %}
+            {% if post[4] == "image" %}
+                <img src="{{ url_for('uploaded_file', filename=post[3]) }}">
+            {% elif post[4] == "video" %}
+                <video controls>
+                    <source src="{{ url_for('uploaded_file', filename=post[3]) }}">
+                </video>
+            {% endif %}
+        {% endif %}
+
+        <p style="margin-top:10px;"><strong>Автор:</strong> {{ post[6] }}</p>
+
+        <form action="{{ url_for('like', post_id=post[0]) }}" method="POST" style="display:inline;">
+            <button type="submit">
+                {% if post[0] in user_likes %}❤️{% else %}🤍{% endif %} Лайк
+            </button>
+        </form>
+
+        {% if post[5] == session.user_id %}
+        <form action="{{ url_for('delete_post', post_id=post[0]) }}" method="POST" style="display:inline;">
+            <button type="submit" style="background-color:#ff3b30; margin-left:10px;">Удалить</button>
+        </form>
+        {% endif %}
+
+        <div style="margin-top:10px;">
+            <form action="{{ url_for('comment', post_id=post[0]) }}" method="POST">
+                <input type="text" name="comment" placeholder="Написать комментарий..." required>
+                <input type="submit" value="Отправить">
+            </form>
+
+            {% if comments.get(post[0]) %}
+            <ul>
+                {% for c in comments.get(post[0]) %}
+                <li><strong>{{ c.username }}:</strong> {{ c.text }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

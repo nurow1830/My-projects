@@ -1,0 +1,22 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}Создать пост{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Создать новый пост</h1>
+    <div class="card">
+        <form method="POST" enctype="multipart/form-data">
+            <input type="text" name="title" placeholder="Заголовок" required>
+
+            <textarea name="content" placeholder="Текст поста"></textarea>
+
+            <input type="file" name="file" accept="image/*,video/*">
+
+            <input type="submit" value="Опубликовать">
+        </form>
+    </div>
+</div>
+{% endblock %}

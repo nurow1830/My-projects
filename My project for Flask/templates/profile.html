@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Профиль пользователя: {{ session.username }}</h1>
+    <div class="card">
+        {% if session.user_id %}
+            {% set avatar = get_avatar(session.user_id) %}
+            {% if avatar %}
+                <img src="{{ url_for('uploaded_file', filename=avatar) }}" alt="Аватар" style="width:150px; height:150px; border-radius:50%; margin-bottom:20px;">
+            {% else %}
+                <p>Аватар не установлен</p>
+            {% endif %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="avatar" accept="image/*" required>
+            <input type="submit" value="Загрузить аватар">
+        </form>
+    </div>
+</div>
+{% endblock %}

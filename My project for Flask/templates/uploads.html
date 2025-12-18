@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Все файлы{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Все загруженные файлы</h1>
+    <div class="card">
+        <ul>
+            {% for file in files %}
+            <li>
+                <a href="{{ url_for('uploaded_file', filename=file) }}" target="_blank">{{ file }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

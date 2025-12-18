@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Создать пост{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ title }}</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="text" name="title" placeholder="Заголовок" required>
+        <textarea name="content" placeholder="Текст поста" rows="6" required></textarea>
+        {% if title == "Видео пост" %}
+            <input type="file" name="file" required>
+        {% endif %}
+        <input type="submit" value="Опубликовать">
+    </form>
+</div>
+{% endblock %}
